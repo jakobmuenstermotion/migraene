@@ -3,7 +3,7 @@
 // beim Ausschalten genau wieder her. Läuft nur in der Adventszeit (1.12.–6.1.), im Entwicklerfenster erzwingbar, in den Einstellungen abschaltbar.
 import * as T from './vendor/three.module.js';
 import {winterActive} from './advent.mjs';
-const SNOW=new T.Color('#f2f7ff'),FLAKES=900,BOX=34,HEIGHT=13;
+const SNOW=new T.Color('#f7faff'),FLAKES=900,BOX=34,HEIGHT=13;
 const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
 export class WinterLook{
  constructor({scene,roots,exclude=[]}){
@@ -11,7 +11,7 @@ export class WinterLook{
   this.tint=document.getElementById('winter-tint')??(()=>{const d=document.createElement('div');d.id='winter-tint';(document.getElementById('game')??document.body).prepend(d);return d;})();
   const pos=new Float32Array(FLAKES*3);for(let i=0;i<FLAKES;i++){pos[i*3]=(Math.random()-.5)*BOX;pos[i*3+1]=Math.random()*HEIGHT;pos[i*3+2]=(Math.random()-.5)*BOX;}
   this.geo=new T.BufferGeometry();this.geo.setAttribute('position',new T.BufferAttribute(pos,3));
-  this.flakes=new T.Points(this.geo,new T.PointsMaterial({color:'#ffffff',size:.11,transparent:true,opacity:.9,depthWrite:false,sizeAttenuation:true}));this.flakes.frustumCulled=false;this.flakes.visible=false;scene.add(this.flakes);
+  this.flakes=new T.Points(this.geo,new T.PointsMaterial({color:'#ffffff',size:.2,transparent:true,opacity:.95,depthWrite:false,sizeAttenuation:true}));this.flakes.frustumCulled=false;this.flakes.visible=false;scene.add(this.flakes);
  }
  skip(mesh){for(let o=mesh;o;o=o.parent)if(this.exclude.includes(o))return true;return false;}
  collect(){
@@ -25,8 +25,8 @@ export class WinterLook{
   const ground=mesh.position.y===0&&p.count>400,col=new T.Color();
   for(let i=0;i<c.count;i++){
    const up=n.getY(i),x=p.getX(i)+mesh.position.x,z=p.getZ(i)+mesh.position.z;let k=0;
-   if(ground){const noise=(Math.sin(x*.55)+Math.sin(z*.47+1.3)+Math.sin((x+z)*.31)+Math.cos(x*1.3)*.5+Math.sin(z*1.7)*.5+3)/6;k=smooth(.42,.62,noise)*.92;}
-   else if(up>.55)k=Math.min(.95,(up-.4)*1.5);
+   if(ground){const noise=(Math.sin(x*.55)+Math.sin(z*.47+1.3)+Math.sin((x+z)*.31)+Math.cos(x*1.3)*.5+Math.sin(z*1.7)*.5+3)/6;k=smooth(.34,.52,noise)*.96;}
+   else if(up>.25)k=Math.min(.92,(up-.12)*1.35);
    if(k<=0)continue;col.setRGB(c.getX(i),c.getY(i),c.getZ(i));col.lerp(SNOW,k);c.setXYZ(i,col.r,col.g,col.b);
   }
   c.needsUpdate=true;
