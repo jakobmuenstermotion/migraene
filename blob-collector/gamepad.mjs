@@ -12,8 +12,8 @@
 
 const DEAD=.2,STICK_NAV=.6;
 const CONTEXT_BUTTONS=['world-interact','pet-blob','feed-blob','fish-bait','stone-action','push-action','filter-action','transport-action','home-computer','site-build','mission-board-btn','blob-info','journal-btn'];
-const PANELS=['save-safety','hud-setup','preferences','vacuum-picker','craft-panel','area-panel','test-panel'];
-const CLOSE_BY_PANEL={preferences:'preferences-close','vacuum-picker':'vacuum-close','area-panel':'area-close','test-panel':'test-close'};
+const PANELS=['save-safety','hud-setup','preferences','vacuum-picker','craft-panel','area-panel','test-panel','advent-panel'];
+const CLOSE_BY_PANEL={'advent-panel':'advent-close',preferences:'preferences-close','vacuum-picker':'vacuum-close','area-panel':'area-close','test-panel':'test-close'};
 const FOCUSABLE='button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])';
 
 const visible=el=>Boolean(el)&&!el.hidden&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';

@@ -7,7 +7,7 @@ export const MEALS={
  grilledfish:{name:'Gebratener Fisch',speed:.18,seconds:240},
  fishstew:{name:'Fischeintopf',speed:.25,seconds:360}
 };
-export const SNACKS={blobcookie:{name:'Blobkeks',friend:2},fishbite:{name:'Fischhäppchen',friend:4}};
+export const SNACKS={blobcookie:{name:'Blobkeks',friend:2},lebkuchen:{name:'Lebkuchen',friend:3},/* Jakob 28.11.: nur aus dem Adventskalender, kein Rezept */fishbite:{name:'Fischhäppchen',friend:4}};
 // Marmelade (Jakob 16.11.): je 10 Früchte, wird teuer verkauft (sale = Münzen pro Glas).
 export const JAMS={fruitjam:{name:'Obstmarmelade',fruit:'fruit',sale:30,color:'#e0703a'},palmjam:{name:'Palmfrucht-Marmelade',fruit:'palmfruit',sale:40,color:'#a97c55'},cactusjam:{name:'Kaktusfeigen-Marmelade',fruit:'cactusfruit',sale:45,color:'#d8456b'},glowjam:{name:'Leuchtfrucht-Marmelade',fruit:'glowfruit',sale:70,color:'#f2c965'}};
 export const SNACK_RULES={perDay:3};
