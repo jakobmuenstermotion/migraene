@@ -71,5 +71,6 @@ Unten in den Spiel-Einstellungen („Version 30 · 15.11.2026“) und im Fuß de
 - **Zeitraum:** 1.–24. Dezember das Türchen des Tages; 25. Dezember bis 6. Januar sind alle offen (Nachholen). Datum kommt von der Geräteuhr.
 - **Geschenke:** Liste in `advent-config.mjs`. Die Weihnachtssachen (Lebkuchen, Rentiergeweih, Zuckerstangen-Schal, Schneeblob-Mütze, Schneeflocken-Spange, Mistelzweig-Anstecker, Weihnachtspullover, Lichterkette, Zuckerstange, Schneekugel, Geschenkestapel, Weihnachtsbaum, Haustürkranz) gibt es nur hier, ohne Rezepte (`christmas-items.mjs`).
 - **Winterlook:** `winter-look.mjs` färbt Boden und obere Flächen weißlich ein, zeigt Schneefall und einen kühlen Schimmer. Automatisch 1.12.–6.1., in den Einstellungen abschaltbar („Winterlook im Advent“). Beim Ausschalten werden die Originalfarben wiederhergestellt.
+- **Deko im Wald:** `forest-deco.mjs` – Lichterketten und rote Schleifen an Bäumen, Geschenkpäckchen am Weg, ein kleiner geschmückter Tannenbaum auf der Lichtung; nur sichtbar, solange der Winterlook an ist, ohne Kollision.
 - **Entwicklerfenster** (Einstellungen → Werkzeug-Symbol → PIN): Tab „Winter“ – Winter-Modus und Adventskalender je automatisch/an/aus, Testtag, Kalender öffnen, Türchen schließen.
 - **Test:** `node --test blob-collector/test-advent.mjs`.
