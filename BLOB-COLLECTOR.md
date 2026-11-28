@@ -64,3 +64,12 @@ Das Spiel unterstützt Controller über die Gamepad-API (PlayStation, Xbox, MFi 
 
 ## Versionsnummer (seit 15.11.2026)
 Unten in den Spiel-Einstellungen („Version 30 · 15.11.2026“) und im Fuß der Begleitseite („App-Version 30 · …“). Die Nummer erzeugt `node build-garden.mjs` automatisch: Sie steigt um 1, sobald sich irgendeine App-Datei ändert, und bleibt gleich, wenn nichts geändert wurde. Dazu legt das Skript `blob-collector/version.json` (Zähler, Datum, Inhalts-Hash) und `blob-collector/version.mjs` an – beide nicht von Hand ändern. Nach jeder Änderung `node build-garden.mjs` ausführen und die beiden Dateien mit einchecken.
+
+## Adventskalender und Winterlook (28.11.2026)
+
+- **Kalender:** 24 Türchen auf einem Weihnachtsbild (`blob-collector/assets/advent-kalender.jpg`, Türchen-Positionen in `advent-config.mjs`). Im Haus hängt das Bild an der Nordwand; in der Nähe erscheint ein Geschenk-Knopf, der den Kalender in groß öffnet. Das Türchen des Tages (und verpasste) öffnen sich per Tipp auf die Zahl; die Tür schwingt auf, das Geschenk wird mit Animation gezeigt und liegt sofort bereit. Geöffnete Türchen bleiben offen (im Spielstand unter `advent`). Die doppelte „9“ im Bild gehört beide zum 9. Dezember.
+- **Zeitraum:** 1.–24. Dezember das Türchen des Tages; 25. Dezember bis 6. Januar sind alle offen (Nachholen). Datum kommt von der Geräteuhr.
+- **Geschenke:** Liste in `advent-config.mjs`. Die Weihnachtssachen (Lebkuchen, Rentiergeweih, Zuckerstangen-Schal, Schneeblob-Mütze, Schneeflocken-Spange, Mistelzweig-Anstecker, Weihnachtspullover, Lichterkette, Zuckerstange, Schneekugel, Geschenkestapel, Weihnachtsbaum, Haustürkranz) gibt es nur hier, ohne Rezepte (`christmas-items.mjs`).
+- **Winterlook:** `winter-look.mjs` färbt Boden und obere Flächen weißlich ein, zeigt Schneefall und einen kühlen Schimmer. Automatisch 1.12.–6.1., in den Einstellungen abschaltbar („Winterlook im Advent“). Beim Ausschalten werden die Originalfarben wiederhergestellt.
+- **Entwicklerfenster** (Einstellungen → Werkzeug-Symbol → PIN): Tab „Winter“ – Winter-Modus und Adventskalender je automatisch/an/aus, Testtag, Kalender öffnen, Türchen schließen.
+- **Test:** `node --test blob-collector/test-advent.mjs`.
