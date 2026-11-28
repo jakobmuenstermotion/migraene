@@ -3,12 +3,13 @@
 // beim Ausschalten genau wieder her. Läuft nur in der Adventszeit (1.12.–6.1.), im Entwicklerfenster erzwingbar, in den Einstellungen abschaltbar.
 import * as T from './vendor/three.module.js';
 import {winterActive} from './advent.mjs';
-const SNOW=new T.Color('#f7faff'),FLAKES=900,BOX=34,HEIGHT=13;
+const SNOW=new T.Color('#e2ecff'),FLAKES=900,BOX=34,HEIGHT=13;
 const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
 export class WinterLook{
  constructor({scene,roots,exclude=[]}){
   this.scene=scene;this.roots=roots;this.exclude=exclude;this.on=false;this.orig=new Map();this.queue=[];this.scanAt=0;this.last=performance.now();
   this.tint=document.getElementById('winter-tint')??(()=>{const d=document.createElement('div');d.id='winter-tint';(document.getElementById('game')??document.body).prepend(d);return d;})();
+  this.fall=document.getElementById('winter-snow')??(()=>{const d=document.createElement('div');d.id='winter-snow';d.setAttribute('aria-hidden','true');d.innerHTML='<i></i><i></i>';(document.getElementById('game')??document.body).prepend(d);return d;})();
   const pos=new Float32Array(FLAKES*3);for(let i=0;i<FLAKES;i++){pos[i*3]=(Math.random()-.5)*BOX;pos[i*3+1]=Math.random()*HEIGHT;pos[i*3+2]=(Math.random()-.5)*BOX;}
   this.geo=new T.BufferGeometry();this.geo.setAttribute('position',new T.BufferAttribute(pos,3));
   this.flakes=new T.Points(this.geo,new T.PointsMaterial({color:'#ffffff',size:.2,transparent:true,opacity:.95,depthWrite:false,sizeAttenuation:true}));this.flakes.frustumCulled=false;this.flakes.visible=false;scene.add(this.flakes);
@@ -31,11 +32,11 @@ export class WinterLook{
   }
   c.needsUpdate=true;
  }
- start(){this.on=true;this.collect();this.tint.classList.add('on');}
+ start(){this.on=true;this.collect();this.tint.classList.add('on');this.fall.classList.add('on');}
  stop(){
   this.on=false;this.queue.length=0;
   for(const [g,arr] of this.orig){const c=g.attributes.color;if(c){c.array.set(arr);c.needsUpdate=true;}}
-  this.orig.clear();this.flakes.visible=false;this.tint.classList.remove('on');
+  this.orig.clear();this.flakes.visible=false;this.tint.classList.remove('on');this.fall.classList.remove('on');
  }
  update(s,now=Date.now()){
   const t=performance.now(),dt=Math.min(.1,(t-this.last)/1000);this.last=t;
@@ -47,7 +48,7 @@ export class WinterLook{
   if(!this.queue.length&&t-this.scanAt>4000){this.scanAt=t;this.collect();}
   /* Schneefall um die Figur, nur draußen */
   const outside=!s.home?.interior&&!s.nursery?.interior&&!s.cave?.interior&&!s.testWorld?.enabled&&s.area==='sunny';
-  this.flakes.visible=outside;if(!outside)return;
+  this.fall.classList.toggle('on',outside);this.flakes.visible=outside;if(!outside)return;
   const p=s.player,a=this.geo.attributes.position;this.flakes.position.set(p.x,p.y??0,p.z);
   for(let i=0;i<FLAKES;i++){let y=a.getY(i)-dt*1.15;if(y<0)y+=HEIGHT;a.setY(i,y);a.setX(i,a.getX(i)+Math.sin(t/1100+i*1.7)*dt*.35);}
   a.needsUpdate=true;

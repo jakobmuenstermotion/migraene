@@ -54,4 +54,12 @@
 .adv-choice-actions .adv-cancel{background:#fff8e6;color:#4b3f2a;border-color:#b9a47c}
 #winter-tint{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 40%,#bcd2ff00 40%,#7f9ae055 100%);mix-blend-mode:soft-light;opacity:0;transition:opacity 1.2s}
 #winter-tint.on{opacity:1}
+#winter-snow{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s;overflow:hidden}
+#winter-snow.on{opacity:1}
+#winter-snow i{position:absolute;inset:0;background-repeat:repeat}
+#winter-snow i:nth-child(1){background-image:radial-gradient(circle,#fff 0 2px,transparent 3.2px),radial-gradient(circle,#ffffffcc 0 1.4px,transparent 2.4px);background-size:120px 140px,90px 110px;background-position:0 0,40px 60px;animation:snowA 15s linear infinite}
+#winter-snow i:nth-child(2){background-image:radial-gradient(circle,#fff 0 3px,transparent 4.4px),radial-gradient(circle,#ffffffdd 0 2px,transparent 3.2px);background-size:200px 230px,150px 170px;background-position:30px 0,90px 90px;animation:snowB 9.5s linear infinite}
+@keyframes snowA{to{background-position:0 140px,40px 170px}}
+@keyframes snowB{to{background-position:30px 230px,90px 260px}}
+@media (prefers-reduced-motion:reduce){#winter-snow i{animation:none}}
 @media (prefers-reduced-motion:reduce){.adv-card,.adv-card *,.adv-door::before,.adv-door.opening .adv-flap,#advent-open{animation-duration:.01s!important;animation-iteration-count:1!important}}
